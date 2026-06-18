@@ -1,0 +1,17 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+
+  "Jwt": {
+    "Secret": "SUA_SECRET_KEY",
+    "Audience": "https://fe.dev.com.br/",
+    "Issuer": "https://be.dev.com.br/",
+    "TokenValidityInMinutes": 30,
+    "RefreshTokenValidityInMinutes": 60
+  }
+}
