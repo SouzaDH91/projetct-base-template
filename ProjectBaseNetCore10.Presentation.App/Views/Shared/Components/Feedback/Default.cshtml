@@ -1,0 +1,24 @@
+﻿@if (!string.IsNullOrEmpty(TempData["FeedbackError"]?.ToString()))
+{
+    <script>
+        $(document).ready(function () {
+            swalNotification('error', null, "@Html.Raw(TempData["FeedbackError"]?.ToString())");
+        })
+    </script>
+}
+else @if (!string.IsNullOrEmpty(TempData["FeedbackSuccess"]?.ToString()))
+{
+    <script>
+        $(document).ready(function () {
+            swalNotification('success', null, "@Html.Raw(TempData["FeedbackSuccess"]?.ToString())");
+        })
+    </script>
+}
+else @if (!string.IsNullOrEmpty(ViewBag.Sucesso))
+{
+    <script>
+        $(document).ready(function () {
+            swalNotification('success', null, "@Html.Raw(@ViewBag.Sucesso)");
+        })
+    </script>
+}

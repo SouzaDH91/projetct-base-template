@@ -1,0 +1,43 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using ProjectBaseNetCore10.Domain.Entities
+@using ProjectBaseNetCore10.Domain.Entities.Identity;
+@using System.Security.Claims;
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    var user = await UserManager.FindByNameAsync(User.Identity.Name);
+
+    <!-- Start::header-element -->
+    <div class="header-element">
+        <!-- Start::header-link|dropdown-toggle -->
+        <a href="#" class="header-link dropdown-toggle" id="mainHeaderProfile" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+            <div class="d-flex align-items-center">
+                <div class="me-sm-2 me-0">
+                    <img src="@(string.IsNullOrWhiteSpace(user.Avatar) ? "/assets/images/user.png" : user.Avatar)" alt="@user.Name" width="32" height="32" class="rounded-circle" />
+                </div>
+                <div class="d-sm-block d-none">
+                    <p class="fw-semibold mb-0 lh-1">@user.Name</p>
+                    <span class="op-7 fw-normal d-block fs-11">@user.Role</span>
+                </div>
+            </div>
+        </a>
+        <!-- End::header-link|dropdown-toggle -->
+        <ul class="main-header-dropdown dropdown-menu pt-0 overflow-hidden header-profile-dropdown dropdown-menu-end" aria-labelledby="mainHeaderProfile">
+            <li><a class="dropdown-item d-flex" asp-area="Identity" asp-page="/Account/Manage/Index"><i class="ti ti-user-circle fs-18 me-2 op-7"></i>Profile</a></li>
+            <li><a class="dropdown-item d-flex" href="mail.html"><i class="ti ti-inbox fs-18 me-2 op-7"></i>Inbox <span class="badge bg-success-transparent ms-auto">25</span></a></li>
+            <li><a class="dropdown-item d-flex border-block-end" href="to-do-list.html"><i class="ti ti-clipboard-check fs-18 me-2 op-7"></i>Task Manager</a></li>
+            <li><a class="dropdown-item d-flex" href="mail-settings.html"><i class="ti ti-adjustments-horizontal fs-18 me-2 op-7"></i>Settings</a></li>
+            <li><a class="dropdown-item d-flex border-block-end" href="javascript:void(0);"><i class="ti ti-wallet fs-18 me-2 op-7"></i>Bal: $7,12,950</a></li>
+            <li><a class="dropdown-item d-flex" href="chat.html"><i class="ti ti-headset fs-18 me-2 op-7"></i>Support</a></li>
+            <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button type="submit" class="dropdown-item d-flex">
+                    <i class="ti ti-logout fs-18 me-2 op-7"></i>
+                    Log Out
+                </button>
+            </form>
+        </ul>
+    </div>
+    <!-- End::header-element -->
+}

@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/1 - Presentation/" />
+  <Folder Name="/1 - Presentation/1.1 - App/">
+    <Project Path="ProjectBaseNetCore10.Presentation.App/ProjectBaseNetCore10.Presentation.App.csproj" />
+  </Folder>
+  <Folder Name="/1 - Presentation/1.2 - Api/">
+    <Project Path="ProjectBaseNetCore10.Presentation.Api/ProjectBaseNetCore10.Presentation.Api.csproj" Id="d1dff2e9-a702-43b9-bc28-199f49e0f3f0" />
+  </Folder>
+  <Folder Name="/2 - Domain/">
+    <Project Path="ProjectBaseNetCore10.Domain/ProjectBaseNetCore10.Domain.csproj" />
+  </Folder>
+  <Folder Name="/3 - Infrastructure/" />
+  <Folder Name="/3 - Infrastructure/3.1 - Data/">
+    <Project Path="ProjectBaseNetCore10.Infrastructure.Data/ProjectBaseNetCore10.Infrastructure.Data.csproj" />
+  </Folder>
+  <Folder Name="/3 - Infrastructure/3.2 - SignalR/">
+    <Project Path="ProjectBaseNetCore10.Infrastructure.SignalR/ProjectBaseNetCore10.Infrastructure.SignalR.csproj" Id="bf18b138-c9a2-40ba-a1e7-6d31935fec83" />
+  </Folder>
+  <Folder Name="/4 - Service/">
+    <Project Path="ProjectBaseNetCore10.Service/ProjectBaseNetCore10.Service.csproj" />
+  </Folder>
+</Solution>

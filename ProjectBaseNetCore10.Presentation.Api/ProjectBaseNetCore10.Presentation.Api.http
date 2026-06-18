@@ -1,0 +1,6 @@
+@ProjectBaseNetCore10.Presentation.Api_HostAddress = http://localhost:5263
+
+GET {{ProjectBaseNetCore10.Presentation.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

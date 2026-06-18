@@ -1,0 +1,48 @@
+﻿@model ErrorViewModel
+@{
+    Layout = null;
+    ViewData["Title"] = Model.ErroCode;
+    ViewData["Name"] = "Project Base";
+}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - @ViewData["Name"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/bootstrap.css">
+    <link rel="stylesheet" href="/assets/vendors/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+    <link rel="stylesheet" href="/assets/css/pages/error.css">
+</head>
+
+<body>
+    <div id="error">
+        @if (Model == null)
+        {
+            <div class="text-center">
+                <h2>Ooops! There has been an error, but don't worry. Our team will be notified and we'll fix it soon!</h2>
+            </div>
+        }
+        else
+        {
+            <div class="error-page container">
+                <div class="col-md-8 col-12 offset-md-2">
+                    <img class="img-error" src="/assets/images/samples/error-@(Html.Raw(Model.ErroCode)).png">
+                    <div class="text-center">
+                        <h1 class="error-title">@Html.Raw(Model.Title)</h1>
+                        <p class="fs-5 text-gray-600">
+                            @Html.Raw(Model.Message)
+                        </p>
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-lg btn-outline-primary mt-3">Back to home</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</body>
+
+</html>

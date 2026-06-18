@@ -1,0 +1,14 @@
+{
+  "ProjectName": "Project Base",
+
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=SERVIDOR_POSTGRES;Port=5432;Database=NomeDoBanco;User Id=USUARIO_POSTGRES;Password=SENHA_POSTGRES;"
+  },
+
+  "Smtp": {
+    "Server": "smtp.gmail.com",
+    "Port": 587,
+    "FromAddress": "SEU_EMAIL",
+    "FromPassword": "SUA_SENHA"
+  }
+}

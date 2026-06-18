@@ -1,0 +1,27 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using ProjectBaseNetCore10.Domain.Entities.Identity
+@inject UserManager<ApplicationUser> UserManager
+@{
+    ViewData["Title"] = "Dashboard";
+    var user = await UserManager.FindByNameAsync(User.Identity.Name);
+}
+
+<div class="container-fluid">
+
+    <!-- Start::page-header -->
+
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <div>
+            <p class="fw-semibold fs-18 mb-0">Welcome back, @user.Name !</p>
+            @* <span class="fs-semibold text-muted">Track your sales activity, leads and deals here.</span> *@
+        </div>
+    </div>
+
+    <!-- End::page-header -->
+    <!-- Start::row-1 -->
+    <div class="row">
+        
+    </div>
+    <!-- End::row-1 -->
+
+</div>

@@ -1,0 +1,47 @@
+﻿@using Microsoft.AspNetCore.Builder
+@using Microsoft.AspNetCore.Localization
+@using Microsoft.Extensions.Options
+
+@inject IOptions<RequestLocalizationOptions> LocOptions
+
+@{
+    string returnUrl = ViewContext.HttpContext.Request.Path;
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture.RequestCulture.UICulture;
+
+    var cultureItems = LocOptions.Value.SupportedUICultures
+        .Where(x => !string.Equals(x.Name, currentCulture.Name, StringComparison.OrdinalIgnoreCase))
+        .Select(c => new
+        {
+            Value = c.Name,
+            Text = c.DisplayName,
+            Flag = $"/assets/images/flags/{c.Name.ToLower()}.jpg"
+        })
+        .ToList();
+}
+
+<!-- Start::header-element -->
+<div class="header-element country-selector">
+    <!-- Start::header-link|dropdown-toggle -->
+    <a href="javascript:void(0);" class="header-link dropdown-toggle" data-bs-auto-close="outside" data-bs-toggle="dropdown">
+        <img src="/assets/images/flags/@(currentCulture.Name.ToLower()).jpg" alt="@currentCulture.DisplayName" class="rounded-circle">
+    </a>
+    <!-- End::header-link|dropdown-toggle -->
+    <ul class="main-header-dropdown dropdown-menu dropdown-menu-end" data-popper-placement="none">
+        @foreach (var item in cultureItems)
+        {
+            <li>
+                <a class="dropdown-item d-flex align-items-center" asp-controller="Home" asp-action="ChangeLanguage"
+                   asp-route-returnUrl="@returnUrl"
+                   asp-route-culture="@item.Value">
+                    <span class="avatar avatar-xs lh-1 me-2">
+                        <img src="@(item.Flag ?? "~/assets/images/flags/default.jpg")" alt="@item.Text" />
+                    </span>
+                    @item.Text
+                </a>
+            </li>
+        }
+    </ul>
+</div>
+<!-- End::header-element -->
