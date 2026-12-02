@@ -19,7 +19,16 @@
         </a>
         <ul class="slide-menu child1">
             <li class="slide">
+                <a asp-controller="SiteSetting" asp-action="Index" class="side-menu__item">@Localize("menu_settings_submenu_system")</a>
+            </li>
+            <li class="slide">
                 <a asp-controller="Administrator" asp-action="Index" class="side-menu__item">@Localize("menu_settings_submenu_administrators")</a>
+            </li>
+            <li class="slide">
+                <a asp-controller="Role" asp-action="Index" class="side-menu__item">@Localize("menu_settings_submenu_roles")</a>
+            </li>
+            <li class="slide">
+                <a asp-controller="Language" asp-action="Index" class="side-menu__item">@Localize("menu_settings_submenu_languages")</a>
             </li>
         </ul>
     </li>

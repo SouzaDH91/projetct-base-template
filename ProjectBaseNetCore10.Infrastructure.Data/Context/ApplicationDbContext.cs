@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using ProjectBaseNetCore10.Domain.Entities.Base;
 using ProjectBaseNetCore10.Domain.Entities;
+using ProjectBaseNetCore10.Domain.Models;
 
 namespace ProjectBaseNetCore10.Infrastructure.Data.Context
 {
@@ -116,41 +117,19 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Context
 				DBStatus = DBStatus.Active,
 			});
 
-			modelBuilder.Entity<Translation>().HasData(new Translation
-			{ 
-				Id = "db53ef84-925d-4424-8c62-ae9ac6b9b229",
-				LanguageId = langEnId,
-				KeyName = "menu_settings",
-				Value = "Settings",
-				DBStatus= DBStatus.Active,
-			});
+			var translations = TranslationSeeder.Translations.ToList();
 
-			modelBuilder.Entity<Translation>().HasData(new Translation
+			foreach (var item in translations)
 			{
-				Id = "ee2b4a1c-9828-4520-a110-4261d5add7a9",
-				LanguageId = langEnId,
-				KeyName = "menu_settings_submenu_administrators",
-				Value = "Administrators",
-				DBStatus = DBStatus.Active,
-			});
-
-			modelBuilder.Entity<Translation>().HasData(new Translation
-			{
-				Id = "db269805-f233-4c6b-9fb1-cf8591e934be",
-				LanguageId = langPtBrId,
-				KeyName = "menu_settings",
-				Value = "Configurações",
-				DBStatus = DBStatus.Active,
-			});
-
-			modelBuilder.Entity<Translation>().HasData(new Translation
-			{
-				Id = "e1cec892-93b3-4739-bf67-f1e0941d2de6",
-				LanguageId = langPtBrId,
-				KeyName = "menu_settings_submenu_administrators",
-				Value = "Administradores",
-				DBStatus = DBStatus.Active,
-			});
+				modelBuilder.Entity<Translation>().HasData(new Translation
+				{
+					Id = item.Id,
+					LanguageId = item.LanguageId,
+					KeyName = item.KeyName,
+					Value = item.Value,
+					DBStatus = item.DBStatus,
+				});
+			}
 			#endregion
 
 			base.OnModelCreating(modelBuilder);
