@@ -1,9 +1,12 @@
-﻿using ProjectBaseNetCore10.Infrastructure.Data.Repositories;
-using KissLog;
+﻿using KissLog;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Logging;
+using ProjectBaseNetCore10.Domain.Interfaces;
 using ProjectBaseNetCore10.Domain.Interfaces.Repositories;
 using ProjectBaseNetCore10.Domain.Interfaces.Services;
 using ProjectBaseNetCore10.Domain.Interfaces.Services.Base;
+using ProjectBaseNetCore10.Infrastructure.Data.Repositories;
+using ProjectBaseNetCore10.Infrastructure.SignalR;
 using ProjectBaseNetCore10.Service;
 using ProjectBaseNetCore10.Service.Service;
 using ProjectBaseNetCore10.Service.Service.Base;
@@ -23,7 +26,13 @@ namespace ProjectBaseNetCore10.Presentation.App.Configurations
 
 			//services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 			services.AddScoped<IApplicationUserService, ApplicationUserService>();
-			
+
+			services.AddSingleton<IUserIdProvider, CustomUserIdProvider>();
+			services.AddScoped<INotificationBroadcaster, SignalRNotificationBroadcaster>();
+
+			services.AddScoped<INotificationRepository, NotificationRepository>();
+			services.AddScoped<INotificationService, NotificationService>();
+
 			services.AddScoped<ILanguageRepository, LanguageRepository>();
 			services.AddScoped<ILanguageService, LanguageService>();
 			

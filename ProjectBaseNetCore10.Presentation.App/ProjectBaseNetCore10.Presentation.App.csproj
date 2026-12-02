@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AutoMapper" Version="16.1.1" />
+    <PackageReference Include="AutoMapper" Version="17.0.0" />
     <PackageReference Include="KissLog.AspNetCore" Version="5.3.2" />
     <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.6" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.6" />
@@ -21,6 +21,8 @@
     <PackageReference Include="Npgsql" Version="10.0.2" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.1" />
     <PackageReference Include="NuGet.Protocol" Version="7.3.1" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="4.1.4" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
     <PackageReference Include="X.PagedList" Version="10.5.9" />
     <PackageReference Include="X.PagedList.Mvc.Core" Version="10.5.9" />
   </ItemGroup>
@@ -28,6 +30,7 @@
   <ItemGroup>
     <ProjectReference Include="..\ProjectBaseNetCore10.Domain\ProjectBaseNetCore10.Domain.csproj" />
     <ProjectReference Include="..\ProjectBaseNetCore10.Infrastructure.Data\ProjectBaseNetCore10.Infrastructure.Data.csproj" />
+    <ProjectReference Include="..\ProjectBaseNetCore10.Infrastructure.SignalR\ProjectBaseNetCore10.Infrastructure.SignalR.csproj" />
     <ProjectReference Include="..\ProjectBaseNetCore10.Service\ProjectBaseNetCore10.Service.csproj" />
   </ItemGroup>
 

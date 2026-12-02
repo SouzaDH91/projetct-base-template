@@ -10,6 +10,7 @@ using ProjectBaseNetCore10.Presentation.App.Configurations;
 using ProjectBaseNetCore10.Service.Service.Base;
 using System.Globalization;
 using Microsoft.AspNetCore.Identity;
+using ProjectBaseNetCore10.Infrastructure.SignalR;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,14 +44,13 @@ builder.Services.AddAutoMapper(cfg =>
 	cfg.AddProfile<AutoMapperConfiguration>();
 });
 
+builder.Services.AddSignalR();
+
 builder.Services.AddMvcConfiguration();
 
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.ResolveDependencies();
-
-builder.Services.AddScoped<IErrorService, ErrorService>();
-builder.Services.AddScoped<IEmailService, EmailService>();
 
 builder.Configuration.Get<AppSettings>();
 
@@ -77,6 +77,8 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 });
 
 var app = builder.Build();
+
+app.MapHub<NotificationHub>("/hub/notifications");
 
 Console.WriteLine($"{DateTime.Now} | Environment: " + builder.Environment);
 
