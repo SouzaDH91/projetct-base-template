@@ -17,7 +17,7 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
     {
         protected readonly IMapper Mapper;
         protected readonly UserManager<ApplicationUser> UserManager;
-        protected readonly IErrorService errorService;
+        protected readonly IErrorService _errorService;
 		private readonly ILanguageRepository _languageRepository;
 		private readonly ITranslationRepository _translationRepository;
 
@@ -25,14 +25,14 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		{
 			Mapper = mapper;
 			UserManager = userManager;
-			errorService = errorService;
+			_errorService = errorService;
 			_languageRepository = languageRepository;
 			_translationRepository = translationRepository;
 		}
 
 		protected bool ValidOperation()
         {
-            return !errorService.Exists();
+            return !_errorService.Exists();
         }
 
         protected async Task<ApplicationUser> GetUser()

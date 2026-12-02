@@ -63,7 +63,7 @@ namespace ProjectBaseNetCore10.Service.Service
 				return null;
 			}
 
-			Role[] roles = new Role[] { Role.SuperAdmin, Role.Administrator };
+			Role[] roles = new Role[] { Role.SuperAdmin, Role.Admin };
 			IList<string> userRoles = await _userManager.GetRolesAsync(applicationUser);
 			if (!userRoles.Any(x => roles.Any(y => y.ToString() == x)))
 			{

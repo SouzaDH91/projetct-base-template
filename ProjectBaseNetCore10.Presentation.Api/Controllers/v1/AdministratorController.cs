@@ -3,6 +3,7 @@ using AutoMapper;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using ProjectBaseNetCore10.Domain.Entities.Identity;
 using ProjectBaseNetCore10.Domain.Interfaces.Repositories;
 using ProjectBaseNetCore10.Domain.Interfaces.Services;
@@ -41,7 +42,14 @@ namespace ProjectBaseNetCore10.Presentation.Api.Controllers.v1
 		[Permission("List_Admin")]
 		public async Task<IActionResult> Get([FromQuery] SearchViewModel searchViewModel)
 		{
-			List<string> rolesIdAdmin = new List<string>() { "E24DC9E5-8861-4D3B-954F-29197DD555C3", "97b37423-7c08-4720-b056-46938305637c" };
+			var rolesAdmin = await _roleManager.Roles.Where(r => r.Name == Role.SuperAdmin.ToString() || r.Name == Role.Admin.ToString()).ToListAsync();
+
+			List<string> rolesIdAdmin = new List<string>();
+
+			foreach (var item in rolesAdmin)
+			{
+				rolesIdAdmin.Add(item.Id);
+			}
 
 			IEnumerable<ApplicationUser> users = await _repository.Get(
 														search: searchViewModel.Search,
@@ -122,13 +130,10 @@ namespace ProjectBaseNetCore10.Presentation.Api.Controllers.v1
 				EmailConfirmed = true
 			};
 
-			await _service.InsertAsync(user, pwd, model.SelectAvatar);
-			if (!ValidOperation()) return CustomBadRequest();
-
-			var role = await _roleManager.FindByIdAsync("97b37423-7c08-4720-b056-46938305637c");
+			var role = await _roleManager.FindByNameAsync(Role.Admin.ToString());
 			if (role == null) return NotFound();
 
-			await UserManager.AddToRoleAsync(user, role.Name);
+			await _service.InsertAsync(user, pwd, role.Name, model.SelectAvatar);
 			if (!ValidOperation()) return CustomBadRequest();
 
 			user = await _repository.Get(user.Id);
@@ -168,7 +173,7 @@ namespace ProjectBaseNetCore10.Presentation.Api.Controllers.v1
 			result.UserName = viewModel.Email.ToLower();
 			result.NormalizedUserName = viewModel.Email.ToUpper();
 
-			await _service.UpdateAsync(result, viewModel.SelectAvatar);
+			await _service.UpdateAsync(result, null, viewModel.SelectAvatar);
 			if (!ValidOperation()) return CustomBadRequest();
 
 			return CreatedAtAction(nameof(Update), new ResponseViewModel<ApplicationUserViewModel>

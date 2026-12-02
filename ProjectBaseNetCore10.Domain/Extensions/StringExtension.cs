@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Globalization;
+using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 
 namespace ProjectBaseNetCore10.Domain.Extensions
@@ -77,5 +78,46 @@ namespace ProjectBaseNetCore10.Domain.Extensions
                 return Convert.ToDecimal(str, new CultureInfo(cutureInfo));
             }
         }
-    }
+
+		private const string Uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+		private const string Lowercase = "abcdefghijklmnopqrstuvwxyz";
+		private const string Digits = "0123456789";
+		private const string SpecialChars = "!@#$%^&*()-_=+[]{}|;:,.<>?";
+		private const string AllChars = Uppercase + Lowercase + Digits + SpecialChars;
+
+		public static string GenerateStrongPassword(int length = 12)
+		{
+			if (length < 4)
+			{
+				throw new ArgumentException("A senha deve ter pelo menos 4 caracteres.", nameof(length));
+			}
+
+			char[] password = new char[length];
+			int index = 0;
+
+			// Garante pelo menos um caractere de cada categoria obrigatória
+			password[index++] = GetRandomChar(Uppercase);
+			password[index++] = GetRandomChar(Lowercase);
+			password[index++] = GetRandomChar(Digits);
+			password[index++] = GetRandomChar(SpecialChars);
+
+			// Preenche o restante da senha com caracteres aleatórios de todos os conjuntos
+			for (; index < length; index++)
+			{
+				password[index] = GetRandomChar(AllChars);
+			}
+
+			// Embaralha o array de forma criptograficamente segura para não deixar
+			// as 4 primeiras posições com padrão previsível (maiúscula, minúscula, número, especial)
+			RandomNumberGenerator.Shuffle(password);
+
+			return new string(password);
+		}
+
+		private static char GetRandomChar(string chars)
+		{
+			int randomIndex = RandomNumberGenerator.GetInt32(chars.Length);
+			return chars[randomIndex];
+		}
+	}
 }

@@ -40,7 +40,7 @@ namespace ProjectBaseNetCore10.Service.Service
 			_notificationService = notificationService;
 		}
 
-		public async Task InsertAsync(ApplicationUser applicationUser, string password, IFormFile image = null)
+		public async Task InsertAsync(ApplicationUser applicationUser, string password, string role, IFormFile image = null)
 		{
 			using (var scope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
 			{
@@ -66,9 +66,9 @@ namespace ProjectBaseNetCore10.Service.Service
 					HandleErrors(applicationUser, result);
 					if (!ValidOperation()) return;
 
-					/*result = await _userManager.AddToRoleAsync(applicationUser, role.ToString());
+					result = await _userManager.AddToRoleAsync(applicationUser, role);
 					HandleErrors(applicationUser, result);
-					if (!ValidOperation()) return;*/
+					if (!ValidOperation()) return;
 
 					scope.Complete();
 
@@ -88,7 +88,7 @@ namespace ProjectBaseNetCore10.Service.Service
 			}
 		}
 
-		public async Task UpdateAsync(ApplicationUser applicationUser, IFormFile formFile = null)
+		public async Task UpdateAsync(ApplicationUser applicationUser, string password = null, IFormFile formFile = null)
 		{
 			using (var scope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
 			{
@@ -130,11 +130,11 @@ namespace ProjectBaseNetCore10.Service.Service
 						}
 					}
 
-					/*if (!string.IsNullOrWhiteSpace(password))
+					if (!string.IsNullOrWhiteSpace(password))
 					{
 						await UpdatePasswordAsync(applicationUser, password);
 						if (!ValidOperation()) return;
-					}*/
+					}
 
 					result = await _userManager.SetUserNameAsync(applicationUser, applicationUser.UserName);
 					HandleErrors(applicationUser, result);
@@ -227,7 +227,7 @@ namespace ProjectBaseNetCore10.Service.Service
 				return;
 			}
 
-			var password = Guid.NewGuid().ToString().Replace("-", "").Substring(0, 8);
+			var password = StringExtension.GenerateStrongPassword();
 
 			IdentityResult result = await _userManager.ResetPasswordAsync(user, await _userManager.GeneratePasswordResetTokenAsync(user), password);
 			HandleErrors(user, result);

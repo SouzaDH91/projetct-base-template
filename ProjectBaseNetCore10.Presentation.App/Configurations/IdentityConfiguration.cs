@@ -9,7 +9,7 @@ namespace ProjectBaseNetCore10.Presentation.App.Configurations
 		public static IServiceCollection AddIdentityConfiguration(this IServiceCollection services)
 		{
 			services.AddDefaultIdentity<ApplicationUser>()
-				.AddRoles<IdentityRole>()
+				.AddRoles<ApplicationRole>()
 				.AddEntityFrameworkStores<ApplicationDbContext>();
 
 			services.AddRazorPages();

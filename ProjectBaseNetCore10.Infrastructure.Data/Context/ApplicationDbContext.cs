@@ -63,8 +63,8 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Context
 			modelBuilder.Entity<ApplicationRole>().HasData(new ApplicationRole
 			{
 				Id = "97b37423-7c08-4720-b056-46938305637c",
-				Name = Role.Administrator.ToString(),
-				NormalizedName = Role.Administrator.ToString().ToUpper(),
+				Name = Role.Admin.ToString(),
+				NormalizedName = Role.Admin.ToString().ToUpper(),
 				DBStatus = DBStatus.Active,
 				Created = createdAt
 			});
@@ -86,7 +86,8 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Context
 				EmailConfirmed = true,
 				PhoneNumberConfirmed = true,
 				LockoutEnabled = false,
-				DBStatus = DBStatus.Active
+				DBStatus = DBStatus.Active,
+				IsProtected = true
 			});
 
 			modelBuilder.Entity<IdentityUserRole<string>>().HasData(new IdentityUserRole<string>()
@@ -94,7 +95,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Context
 				UserId = superAdminId,
 				RoleId = roleSuperAdminId
 			});
-			#endregion webmaster
+			#endregion
 
 			#region Languages
 			string langEnId = "51cd7a22-9fa3-4587-98b3-744a2b01e34f";

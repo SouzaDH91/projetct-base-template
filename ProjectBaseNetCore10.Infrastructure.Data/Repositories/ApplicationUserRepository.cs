@@ -31,7 +31,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Repositories
 
             return await _dbSet
                  .AsNoTracking()
-                 .Where(x => (onlyActives ? x.DBStatus == DBStatus.Active : showExcluded || x.DBStatus != DBStatus.Excluded))
+                 .Where(x => (x.DBStatus != DBStatus.Excluded))
                  .ToListAsync();
         }
 

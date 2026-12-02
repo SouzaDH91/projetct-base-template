@@ -34,7 +34,12 @@
                                 <input id="search" class="form-control" placeholder="Search..." name="search" value="@ViewBag.Search" />
                             </div>
                         </div>
-                        <div class="right"></div>
+                        <div class="right">
+                            <a asp-action="Create" class="btn btn-info label-btn">
+                                <i class="ri-add-line label-btn-icon me-2"></i>
+                                Add
+                            </a>
+                        </div>
                     </div>
 
                     <div class="table-responsive">
@@ -42,7 +47,7 @@
                             <thead>
                                 <tr>
                                     <th>Name</th>
-                                    <th>Email Address</th>
+                                    <th>Status</th>
                                     <th class="text-end">Actions</th>
                                 </tr>
                             </thead>
@@ -50,15 +55,37 @@
                                 @foreach (var item in Model)
                                 {
                                     <tr>
-                                        <td>@item.Name</td>
-                                        <td>@item.Email</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar avatar-sm me-2 avatar-rounded">
+                                                    <img src="@(!string.IsNullOrEmpty(item.Avatar) ? item.Avatar : "/assets/images/user.png")" alt="@item.Name" />
+                                                </div>
+                                                <div>
+                                                    <div class="lh-1">
+                                                        <span>@item.Name</span>
+                                                    </div>
+                                                    <div class="lh-1">
+                                                        <span class="fs-11 text-muted">@item.Email</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-check form-check-md form-switch">
+                                                <input class="form-check-input update-status" type="checkbox" data-id="@item.Id" role="switch" @(item.DBStatus == 0 ? "checked" : "") @(item.IsProtected ? "disabled" : "") value="0" />
+                                            </div>
+                                        </td>
                                         <td>
                                             <div class="hstack gap-2 fs-15 justify-content-end">
+                                                <a href="javascript:void(0);" data-id="@item.Id" class="btn btn-icon btn-sm btn-dark reset-password" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Reset Password"><i class="ri-lock-password-line"></i></a>
                                                 <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-icon btn-sm btn-light"><i class="ri-edit-line"></i></a>
                                                 
-                                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
-                                                    <button type="submit" class="btn btn-icon btn-sm btn-danger" onclick="return confirm('Delete?')"><i class="ri-delete-bin-6-line"></i></button>
-                                                </form>
+                                                @if (!item.IsProtected)
+                                                {
+                                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                                                        <button type="submit" class="btn btn-icon btn-sm btn-danger" onclick="return confirm('Delete?')"><i class="ri-delete-bin-6-line"></i></button>
+                                                    </form>
+                                                }
                                             </div>
                                         </td>
                                     </tr>
@@ -90,9 +117,67 @@
 </div>
 
 @section Scripts {
-    <script type="text/javascript">
+    <script>
         $("input[name = search]").blur(function () {
             $(location).attr(`href`, `/administrators?page=1&search=${this.value}`)
+        });
+
+        $(function(){
+            $(document).on('change', '.update-status', function() {
+                let id = $(this).data('id');
+                
+                $.ajax({
+                    url: `/administrators/update-status`,
+                    type: 'POST',
+                    data: {
+                        id: id
+                    },
+                    cache: false,
+                    async: true,
+                    headers: {
+                        "RequestVerificationToken": $('input[name = __RequestVerificationToken]').val()
+                    },
+                    success: function(data) {
+                        //console.log(data);
+
+                        if (data.success) {
+                            messageSuccess(data.message);
+                        }
+                    },
+                    error: function(response) {
+                        //console.log('dsfvsd ', response);
+                        messageError(response.responseJSON.message);
+                    }
+                });
+            });
+
+            $(document).on('click', '.reset-password', function() {
+                let id = $(this).data('id');
+                
+                $.ajax({
+                    url: `/administrators/reset-password`,
+                    type: 'POST',
+                    data: {
+                        id: id
+                    },
+                    cache: false,
+                    async: true,
+                    headers: {
+                        "RequestVerificationToken": $('input[name = __RequestVerificationToken]').val()
+                    },
+                    success: function(data) {
+                        //console.log(data);
+
+                        if (data.success) {
+                            messageSuccess(data.message);
+                        }
+                    },
+                    error: function(response) {
+                        //console.log('dsfvsd ', response);
+                        messageError(response.responseJSON.message);
+                    }
+                });
+            });
         });
     </script>
 }
@@ -100,5 +185,10 @@
 <style>
     .left, .right {
         width: 49%;
+    }
+
+    .right {
+        display: flex;
+        justify-content: end;
     }
 </style>

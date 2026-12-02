@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace ProjectBaseNetCore10.Domain.Models
 {
@@ -23,8 +18,8 @@ namespace ProjectBaseNetCore10.Domain.Models
 		{
 			[Display(Name = "Super Admin")]
 			SuperAdmin = 0,
-			[Display(Name = "Administrator")]
-			Administrator = 1,
+			[Display(Name = "Admin")]
+			Admin = 1,
 		}
 
 		public enum ClaimValue

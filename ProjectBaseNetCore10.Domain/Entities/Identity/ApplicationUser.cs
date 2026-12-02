@@ -16,6 +16,7 @@ namespace ProjectBaseNetCore10.Domain.Entities.Identity
 		public DBStatus DBStatus { get; set; }
 		public DateTime Created { get; set; }
 		public DateTime? LastUpdated { get; set; }
+		public bool IsProtected { get; set; }
 
 		public string CodeChangePassword { get; set; }
 		public DateTime? DateExpireCode { get; set; }
@@ -27,13 +28,15 @@ namespace ProjectBaseNetCore10.Domain.Entities.Identity
 		{
 			Id = Guid.NewGuid().ToString();
 			DBStatus = DBStatus.Active;
+			IsProtected = false;
 		}
 
-		public ApplicationUser(string name, string email, ApplicationRole role)
+		public ApplicationUser(string name, string email, ApplicationRole role, bool isProtected)
 		{
 			Name = name;
 			Email = email;
 			Role = role;
+			IsProtected = isProtected;
 		}
 	}
 }
