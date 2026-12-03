@@ -1,8 +1,11 @@
 ﻿@using Microsoft.AspNetCore.Builder
 @using Microsoft.AspNetCore.Localization
+@using Microsoft.EntityFrameworkCore
 @using Microsoft.Extensions.Options
+@using ProjectBaseNetCore10.Infrastructure.Data.Context
 
 @inject IOptions<RequestLocalizationOptions> LocOptions
+@inject ApplicationDbContext DbContext
 
 @{
     string returnUrl = ViewContext.HttpContext.Request.Path;
@@ -10,13 +13,36 @@
     var requestCulture = Context.Features.Get<IRequestCultureFeature>();
     var currentCulture = requestCulture.RequestCulture.UICulture;
 
+    var validLanguages = await DbContext.Languages
+        .AsNoTracking()
+        .Include(l => l.Translations)
+        .Where(l => l.Translations.Any() && l.Translations.All(t => !string.IsNullOrEmpty(t.Value)))
+        .ToListAsync();
+
+    var dbFlags = validLanguages
+        .ToDictionary(
+            l => l.Culture.ToLower(),
+            l => l.Flag
+        );
+
+    string defaultFlag = "/assets/images/flags/default.jpg";
+    string currentFlag = dbFlags.TryGetValue(currentCulture.Name.ToLower(), out var foundCurrentFlag) && !string.IsNullOrEmpty(foundCurrentFlag)
+        ? foundCurrentFlag
+        : defaultFlag;
+
     var cultureItems = LocOptions.Value.SupportedUICultures
-        .Where(x => !string.Equals(x.Name, currentCulture.Name, StringComparison.OrdinalIgnoreCase))
-        .Select(c => new
+        .Where(c =>
+            !string.Equals(c.Name, currentCulture.Name, StringComparison.OrdinalIgnoreCase) &&
+            dbFlags.ContainsKey(c.Name.ToLower()))
+        .Select(c =>
         {
-            Value = c.Name,
-            Text = c.DisplayName,
-            Flag = $"/assets/images/flags/{c.Name.ToLower()}.jpg"
+            dbFlags.TryGetValue(c.Name.ToLower(), out var itemFlag);
+            return new
+            {
+                Value = c.Name,
+                Text = c.DisplayName,
+                Flag = !string.IsNullOrEmpty(itemFlag) ? itemFlag : defaultFlag
+            };
         })
         .ToList();
 }
@@ -25,7 +51,7 @@
 <div class="header-element country-selector">
     <!-- Start::header-link|dropdown-toggle -->
     <a href="javascript:void(0);" class="header-link dropdown-toggle" data-bs-auto-close="outside" data-bs-toggle="dropdown">
-        <img src="/assets/images/flags/@(currentCulture.Name.ToLower()).jpg" alt="@currentCulture.DisplayName" class="rounded-circle">
+        <img src="@currentFlag" alt="@currentCulture.DisplayName" class="rounded-circle">
     </a>
     <!-- End::header-link|dropdown-toggle -->
     <ul class="main-header-dropdown dropdown-menu dropdown-menu-end" data-popper-placement="none">
@@ -36,7 +62,7 @@
                    asp-route-returnUrl="@returnUrl"
                    asp-route-culture="@item.Value">
                     <span class="avatar avatar-xs lh-1 me-2">
-                        <img src="@(item.Flag ?? "~/assets/images/flags/default.jpg")" alt="@item.Text" />
+                        <img src="@item.Flag" alt="@item.Text" />
                     </span>
                     @item.Text
                 </a>

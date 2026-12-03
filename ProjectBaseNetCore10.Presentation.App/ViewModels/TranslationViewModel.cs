@@ -11,6 +11,7 @@ namespace ProjectBaseNetCore10.Presentation.App.ViewModels
 		public string KeyName { get; set; }
 		[Display(Name = "Value")]
 		public string Value { get; set; }
+		public string Sector { get; set; }
 
 		/** Relations **/
 		public LanguageViewModel Language { get; set; }

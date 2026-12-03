@@ -1,0 +1,165 @@
+﻿@using X.PagedList;
+@using X.PagedList.Mvc.Core;
+
+@model X.PagedList.IPagedList<LanguageViewModel>
+@{
+    ViewData["Title"] = "Languages";
+}
+
+<div class="container-fluid">
+
+    <!-- Start::page-header -->
+
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">@ViewData["Title"]</h1>
+        <div class="ms-md-1 ms-0">
+            <nav>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a asp-controller="Administrator" asp-action="Index">Dashboard</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- End::page-header -->
+    <!-- Start::row-1 -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-4">
+                        <div class="left">
+                            <div class="me-3">
+                                <input id="search" class="form-control" placeholder="Search..." name="search" value="@ViewBag.Search" />
+                            </div>
+                        </div>
+                        <div class="right">
+                            <a asp-action="Create" class="btn btn-info label-btn">
+                                <i class="ri-add-line label-btn-icon me-2"></i>
+                                Add
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table text-nowrap table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar avatar-md me-2">
+                                                    <img src="@(!string.IsNullOrEmpty(item.Flag) ? item.Flag : "/assets/images/flags/default.jpg")" alt="@item.Name" />
+                                                </div>
+                                                <div>
+                                                    <div class="lh-1">
+                                                        <span>@item.Name</span>
+                                                    </div>
+                                                </div>
+
+                                                @if (item.Translations.All(x => string.IsNullOrEmpty(x.Value)))
+                                                {
+                                                    <span class="ri-alert-line text-warning ms-5" style="font-size: 22px;" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Translate all fields so you can select this language."></span>
+                                                }
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-check form-check-md form-switch">
+                                                <input class="form-check-input update-status" type="checkbox" data-id="@item.Id" role="switch" @(item.DBStatus == 0 ? "checked" : "") value="0" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="hstack gap-2 fs-15 justify-content-end">
+                                                <a asp-controller="Translation" asp-route-langId="@item.Id" class="btn btn-icon btn-sm btn-dark" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Translate"><i class="ri-translate-2"></i></a>
+                                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-icon btn-sm btn-light"><i class="ri-edit-line"></i></a>
+                                                <form asp-action="Delete">
+                                                    <input type="hidden" name="id" asp-for="@item.Id" />
+                                                    <button type="submit" class="btn btn-icon btn-sm btn-danger" onclick="return swalConfirm(this, 'Are you sure you want to delete it?', 'warning');"><i class="ri-delete-bin-6-line"></i></button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-4">
+                        Página @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) de @Model.PageCount
+
+                        @Html.PagedListPager(Model, page => Url.Action("index", "languages", new { page, search = ViewBag.Search}), new PagedListRenderOptions
+                        {
+                            PageCountAndCurrentLocationFormat = "Pge {0} of {1}.",
+                            ItemSliceAndTotalFormat = "Showing items of {0} to {1} of {2}.",
+                            PageClasses = new string[] { "page-link" },
+                            UlElementClasses = new string[] { "pagination" },
+                            LiElementClasses = new string[] { "page-item" },
+                            DisplayItemSliceAndTotal = false,
+                            DisplayPageCountAndCurrentLocation = false,
+                        })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End::row-1 -->
+
+</div>
+
+@section Scripts {
+    <script>
+        $("input[name = search]").blur(function () {
+            $(location).attr(`href`, `/languages?page=1&search=${this.value}`)
+        });
+
+        $(function(){
+            $(document).on('change', '.update-status', function() {
+                let id = $(this).data('id');
+                
+                $.ajax({
+                    url: `/languages/update-status`,
+                    type: 'POST',
+                    data: {
+                        id: id
+                    },
+                    cache: false,
+                    async: true,
+                    headers: {
+                        "RequestVerificationToken": $('input[name = __RequestVerificationToken]').val()
+                    },
+                    success: function(data) {
+                        //console.log(data);
+
+                        if (data.success) {
+                            messageSuccess(data.message);
+                        }
+                    },
+                    error: function(response) {
+                        //console.log('dsfvsd ', response);
+                        messageError(response.responseJSON.message);
+                    }
+                });
+            });
+        });
+    </script>
+}
+
+<style>
+    .left, .right {
+        width: 49%;
+    }
+
+    .right {
+        display: flex;
+        justify-content: end;
+    }
+</style>

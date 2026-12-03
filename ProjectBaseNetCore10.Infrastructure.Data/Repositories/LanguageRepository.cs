@@ -34,6 +34,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Repositories
 
             return await DbSet
                  .AsNoTracking()
+                 .Include(x => x.Translations)
                  .Where(x => (onlyActives ? x.DBStatus == DBStatus.Active : showExcluded || x.DBStatus != DBStatus.Excluded)
                             && (string.IsNullOrEmpty(search) || x.Name.Contains(search)))
                  .OrderByDescending(x => x.Created)

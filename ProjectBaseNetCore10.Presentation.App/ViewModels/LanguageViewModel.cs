@@ -8,6 +8,12 @@ namespace ProjectBaseNetCore10.Presentation.App.ViewModels
 		[Display(Name = "Name")]
 		[Required(ErrorMessage = "{0} required")]
 		public string Name { get; set; }
+		[Display(Name = "Flag")]
+		public string Flag { get; set; }
+		[Display(Name = "Select Flag")]
+		public IFormFile SelectFlag { get; set; }
+		[Display(Name = "Code")]
+		[Required(ErrorMessage = "{0} required")]
 		public string Culture { get; set; }
 
 		/** Relations **/

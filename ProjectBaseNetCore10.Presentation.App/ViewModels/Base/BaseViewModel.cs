@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using static ProjectBaseNetCore10.Domain.Models.Enumerators;
 
 namespace ProjectBaseNetCore10.Presentation.App.ViewModels.Base
 {
@@ -11,6 +12,8 @@ namespace ProjectBaseNetCore10.Presentation.App.ViewModels.Base
 
 		[DisplayName("Updated at")]
 		public DateTime UpdatedAt { get; set; }
+
+		public DBStatus DBStatus { get; set; }
 
 		protected BaseViewModel()
 		{

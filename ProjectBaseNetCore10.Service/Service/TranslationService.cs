@@ -28,6 +28,8 @@ namespace ProjectBaseNetCore10.Service
 
 		public virtual async Task UpdateAsync(Translation entity)
 		{
+			entity.LastUpdated = DateTime.Now;
+
 			if (!RunValidation(new TranslationValidation(), entity)) return;
 
 			await _repository.UpdateAsync(entity);
@@ -44,9 +46,7 @@ namespace ProjectBaseNetCore10.Service
 
 			entity.DBStatus = DBStatus.Excluded;
 
-			await _repository.UpdateAsync(entity);
-
-			//await _categoryRepository.DeleteAsync(category);
+			await _repository.DeleteAsync(entity);
 		}
 
 		public async Task<Translation> GetById(string id)

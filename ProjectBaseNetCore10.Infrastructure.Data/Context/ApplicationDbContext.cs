@@ -127,6 +127,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Context
 					LanguageId = item.LanguageId,
 					KeyName = item.KeyName,
 					Value = item.Value,
+					Sector = item.Sector,
 					DBStatus = item.DBStatus,
 				});
 			}

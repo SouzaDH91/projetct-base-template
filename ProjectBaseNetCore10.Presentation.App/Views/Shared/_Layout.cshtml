@@ -1014,6 +1014,41 @@
                 buttonsStyling:!1,showCloseButton:!0
             })
         }
+
+        var obj = { status: false, event: null };
+        function swalConfirm(btn, title, icon) {
+            if (obj.status) {
+                obj.status = false;
+                return true;
+            };
+
+            Swal.fire({
+                title: title,
+                icon: icon,
+                showDenyButton: true,
+                confirmButtonText: 'Sim',
+                confirmButtonColor: "#435ebe",
+                denyButtonText: 'Cancelar',
+                denyButtonColor: '#6c757d'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    obj.status = true;
+                    obj.event.click();
+                }
+            })
+
+            obj.event = btn;
+            return false;
+        }
+
+        function swalNotification(icon, title, html) {
+            Swal.fire({
+                icon: icon,
+                title: title,
+                html: html,
+                confirmButtonColor: "#435ebe",
+            })
+        }
     </script>
 
 </body>

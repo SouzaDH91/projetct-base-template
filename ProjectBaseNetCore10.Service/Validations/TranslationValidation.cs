@@ -17,10 +17,10 @@ namespace ProjectBaseNetCore10.Service.Validations
 			   .NotEmpty().WithMessage("it is mandatory to inform the key name")
 			   .MaximumLength(256);
 
-			RuleFor(prop => prop.Value).Cascade(CascadeMode.Stop)
+			/*RuleFor(prop => prop.Value).Cascade(CascadeMode.Stop)
 			   .NotNull().WithMessage("it is mandatory to inform the value")
 			   .NotEmpty().WithMessage("it is mandatory to inform the value")
-			   .MaximumLength(256);
+			   .MaximumLength(256);*/
 		}
 	}
 }

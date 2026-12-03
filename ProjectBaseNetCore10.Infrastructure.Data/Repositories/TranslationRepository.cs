@@ -42,6 +42,27 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Repositories
 				 .ToListAsync();
 		}
 
+		public async Task<IEnumerable<Translation>> GetByLanguageId(string langId)
+		{
+			return await DbSet
+				 .AsNoTracking()
+				 .Where(x => (x.DBStatus != DBStatus.Excluded)
+							&& (x.LanguageId == langId))
+				 .ToListAsync();
+		}
+
+		public async Task<IEnumerable<IGrouping<string, Translation>>> GroupBySector(string langId)
+		{
+			var result = DbSet
+				 .AsNoTracking()
+				 .Include(x => x.Language)
+				 .Where(x => x.LanguageId == langId)
+				 .ToList()
+				 .GroupBy(x => x.Sector);
+
+			return await Task.FromResult(result);
+		}
+
 		public async Task<int> Count(bool onlyActives = false, bool showExcluded = false, string search = null)
 		{
 			return await DbSet

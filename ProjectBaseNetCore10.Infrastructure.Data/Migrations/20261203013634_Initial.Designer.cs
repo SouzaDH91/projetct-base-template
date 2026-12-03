@@ -12,7 +12,7 @@ using ProjectBaseNetCore10.Infrastructure.Data.Context;
 namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261202200904_Initial")]
+    [Migration("20261203013634_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -182,7 +182,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         new
                         {
                             Id = "E24DC9E5-8861-4D3B-954F-29197DD555C3",
-                            ConcurrencyStamp = "f0045300-193c-4221-9b01-9488926a8906",
+                            ConcurrencyStamp = "07630832-77c6-48b2-a750-eea915bed060",
                             Created = new DateTime(2026, 5, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             Name = "SuperAdmin",
@@ -191,7 +191,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         new
                         {
                             Id = "97b37423-7c08-4720-b056-46938305637c",
-                            ConcurrencyStamp = "2593ca96-025a-49de-96b3-c8b35e57d404",
+                            ConcurrencyStamp = "c2c9a3b7-9557-47c6-94a7-d52cb1cb8aa4",
                             Created = new DateTime(2026, 5, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             Name = "Admin",
@@ -312,7 +312,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         {
                             Id = "e57aa437-0ccc-4e41-8726-8993b4f82de6",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "8a9539b8-7e5e-4a22-91ee-90b8338d19df",
+                            ConcurrencyStamp = "71fda6ee-812a-4f27-ae72-1770a01d849e",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             Document = "00000000000",
@@ -327,7 +327,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                             PhoneNumberConfirmed = true,
                             RefreshTokenExpiryTime = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             RoleId = "E24DC9E5-8861-4D3B-954F-29197DD555C3",
-                            SecurityStamp = "8686ec53-b33e-4252-bb10-afe459b2d40e",
+                            SecurityStamp = "b4750a98-a5a6-417d-a66b-89e9591afdef",
                             TwoFactorEnabled = false,
                             UserName = "superadmin@demo.com"
                         });
@@ -480,6 +480,9 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                     b.Property<DateTime?>("LastUpdated")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<string>("Sector")
+                        .HasColumnType("varchar(2560)");
+
                     b.Property<string>("Value")
                         .HasColumnType("varchar(256)");
 
@@ -492,92 +495,102 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "f71a9385-bf0b-4f77-89e4-4a8a4ed5ad59",
+                            Id = "cc2c3e83-f365-4fa7-b383-1b9c02ecb5a1",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings",
                             LanguageId = "51cd7a22-9fa3-4587-98b3-744a2b01e34f",
+                            Sector = "Menu",
                             Value = "Settings"
                         },
                         new
                         {
-                            Id = "2cf3585a-774e-4094-b61c-286239d8fc72",
+                            Id = "50c121db-4d76-4296-83cf-eaa94f159beb",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings",
                             LanguageId = "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba",
+                            Sector = "Menu",
                             Value = "Configurações"
                         },
                         new
                         {
-                            Id = "629a977d-50f5-44c4-83f8-98198a5d2ae6",
+                            Id = "e0339766-2e67-4314-a932-dc122367aebf",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_system",
                             LanguageId = "51cd7a22-9fa3-4587-98b3-744a2b01e34f",
+                            Sector = "SubMenu",
                             Value = "System"
                         },
                         new
                         {
-                            Id = "bdf11c09-fcab-4fd2-8381-74b0cffaf88a",
+                            Id = "8548eadb-1934-468d-962c-867747015125",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_system",
                             LanguageId = "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba",
+                            Sector = "SubMenu",
                             Value = "Sistema"
                         },
                         new
                         {
-                            Id = "fbfa6b7f-f118-4e58-b682-61c6059c0559",
+                            Id = "335b701e-5ba3-414c-ba14-1efcaf706cdf",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_administrators",
                             LanguageId = "51cd7a22-9fa3-4587-98b3-744a2b01e34f",
+                            Sector = "SubMenu",
                             Value = "Administrators"
                         },
                         new
                         {
-                            Id = "a3e978bf-3e42-41a0-a3a9-9c2a433122a2",
+                            Id = "be2ed493-d870-4c0a-ab94-1c4330a86c1e",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_administrators",
                             LanguageId = "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba",
+                            Sector = "SubMenu",
                             Value = "Administradores"
                         },
                         new
                         {
-                            Id = "ad918f03-9fbf-43d3-bad7-fe217d6ce4cd",
+                            Id = "0987c503-3a3b-4c4b-9af0-1f10b3326b4f",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_roles",
                             LanguageId = "51cd7a22-9fa3-4587-98b3-744a2b01e34f",
+                            Sector = "SubMenu",
                             Value = "Roles"
                         },
                         new
                         {
-                            Id = "f866e54f-b06a-4fc9-9868-03ffdd0332b6",
+                            Id = "5e3010c9-3082-4fa6-904c-b490127efe92",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_roles",
                             LanguageId = "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba",
+                            Sector = "SubMenu",
                             Value = "Papeis"
                         },
                         new
                         {
-                            Id = "15a1403b-ae8c-436d-bf67-90ec876b7d90",
+                            Id = "968b9401-6ed5-4e19-8306-010ffa91fd8d",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_languages",
                             LanguageId = "51cd7a22-9fa3-4587-98b3-744a2b01e34f",
+                            Sector = "SubMenu",
                             Value = "Languages"
                         },
                         new
                         {
-                            Id = "e7d778a4-f1fc-408c-a646-5908a688185b",
+                            Id = "a667b756-293a-4600-8d49-6c31173d25bd",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_languages",
                             LanguageId = "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba",
+                            Sector = "SubMenu",
                             Value = "Idiomas"
                         });
                 });
