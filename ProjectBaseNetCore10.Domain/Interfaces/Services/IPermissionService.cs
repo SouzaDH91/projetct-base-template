@@ -3,5 +3,6 @@
 	public interface IPermissionService : IDisposable
 	{
 		Task<bool> HasPermissionAsync(string userId, string[] requiredPermissions);
+		Task<bool> HasPermissionMenuAsync(string userId, string permission);
 	}
 }

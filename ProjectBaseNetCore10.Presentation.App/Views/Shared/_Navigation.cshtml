@@ -11,23 +11,23 @@
     </li>
     <!-- End::slide -->
     <!-- Start::slide -->
-    <li class="slide has-sub">
+    <li class="slide has-sub" asp-permission="Menu_Settings">
         <a href="javascript:void(0);" class="side-menu__item">
             <i class="bx bx-cog side-menu__icon"></i>
             <span class="side-menu__label">@Localize("menu_settings")</span>
             <i class="fe fe-chevron-right side-menu__angle"></i>
         </a>
         <ul class="slide-menu child1">
-            <li class="slide">
+            <li class="slide" asp-permission="SubMenu_System">
                 <a asp-controller="SiteSetting" asp-action="Index" class="side-menu__item">@Localize("menu_settings_submenu_system")</a>
             </li>
-            <li class="slide">
+            <li class="slide" asp-permission="SubMenu_Administrators">
                 <a asp-controller="Administrator" asp-action="Index" class="side-menu__item">@Localize("menu_settings_submenu_administrators")</a>
             </li>
-            <li class="slide">
+            <li class="slide" asp-permission="SubMenu_Roles">
                 <a asp-controller="Role" asp-action="Index" class="side-menu__item">@Localize("menu_settings_submenu_roles")</a>
             </li>
-            <li class="slide">
+            <li class="slide" asp-permission="SubMenu_Languages">
                 <a asp-controller="Language" asp-action="Index" class="side-menu__item">@Localize("menu_settings_submenu_languages")</a>
             </li>
         </ul>

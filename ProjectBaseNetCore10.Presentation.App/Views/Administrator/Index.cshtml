@@ -15,7 +15,7 @@
         <div class="ms-md-1 ms-0">
             <nav>
                 <ol class="breadcrumb mb-0">
-                    <li class="breadcrumb-item"><a asp-controller="Administrator" asp-action="Index">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></li>
                     <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
                 </ol>
             </nav>
@@ -35,7 +35,7 @@
                             </div>
                         </div>
                         <div class="right">
-                            <a asp-action="Create" class="btn btn-info label-btn">
+                            <a asp-action="Create" class="btn btn-info label-btn" asp-permission="Create_Admin">
                                 <i class="ri-add-line label-btn-icon me-2"></i>
                                 Add
                             </a>
@@ -71,19 +71,19 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="form-check form-check-md form-switch">
+                                            <div class="form-check form-check-md form-switch" asp-permission="UpdateStatus_Admin">
                                                 <input class="form-check-input update-status" type="checkbox" data-id="@item.Id" role="switch" @(item.DBStatus == 0 ? "checked" : "") @(item.IsProtected ? "disabled" : "") value="0" />
                                             </div>
                                         </td>
                                         <td>
                                             <div class="hstack gap-2 fs-15 justify-content-end">
-                                                <a href="javascript:void(0);" data-id="@item.Id" class="btn btn-icon btn-sm btn-dark reset-password" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Reset Password"><i class="ri-lock-password-line"></i></a>
-                                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-icon btn-sm btn-light"><i class="ri-edit-line"></i></a>
+                                                <a href="javascript:void(0);" data-id="@item.Id" class="btn btn-icon btn-sm btn-dark reset-password" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Reset Password" asp-permission="ResetPassword_Admin"><i class="ri-lock-password-line"></i></a>
+                                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-icon btn-sm btn-light" asp-permission="Update_Admin"><i class="ri-edit-line"></i></a>
                                                 
                                                 @if (!item.IsProtected)
                                                 {
                                                     <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
-                                                        <button type="submit" class="btn btn-icon btn-sm btn-danger" onclick="return confirm('Delete?')"><i class="ri-delete-bin-6-line"></i></button>
+                                                        <button type="submit" class="btn btn-icon btn-sm btn-danger" onclick="return confirm('Delete?')" asp-permission="Delete_Admin"><i class="ri-delete-bin-6-line"></i></button>
                                                     </form>
                                                 }
                                             </div>

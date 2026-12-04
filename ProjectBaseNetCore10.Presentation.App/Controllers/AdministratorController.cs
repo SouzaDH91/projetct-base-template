@@ -7,6 +7,7 @@ using ProjectBaseNetCore10.Domain.Interfaces.Repositories;
 using ProjectBaseNetCore10.Domain.Interfaces.Services;
 using ProjectBaseNetCore10.Domain.Interfaces.Services.Base;
 using ProjectBaseNetCore10.Domain.Models;
+using ProjectBaseNetCore10.Presentation.App.Extensions;
 using ProjectBaseNetCore10.Presentation.App.ViewModels;
 using System.Text;
 using X.PagedList.Extensions;
@@ -27,6 +28,7 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		}
 
 		[HttpGet]
+		[Permission("List_Admin")]
 		public async Task<IActionResult> Index(int? page, int itemsByPage = 10, string search = null)
 		{
 			int pageNumber = page ?? 1;
@@ -53,12 +55,14 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		}
 
 		[HttpGet("create")]
+		[Permission("Create_Admin")]
 		public IActionResult Create()
 		{
 			return View();
 		}
 
 		[HttpPost("create")]
+		[Permission("Create_Admin")]
 		public async Task<IActionResult> Create(ApplicationUserViewModel viewModel)
 		{
 			try
@@ -92,6 +96,7 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		}
 
 		[HttpGet("edit/{id:guid}")]
+		[Permission("Update_Admin")]
 		public async Task<IActionResult> Edit(string id)
 		{
 			ApplicationUser user = await UserManager.Users
@@ -108,6 +113,7 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		}
 
 		[HttpPost("edit/{id:guid}")]
+		[Permission("Update_Admin")]
 		public async Task<IActionResult> Edit(string id, ApplicationUserViewModel viewModel)
 		{
 			try
@@ -137,6 +143,7 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		}
 
 		[HttpPost("update-status")]
+		[Permission("UpdateStatus_Admin")]
 		public async Task<IActionResult> UpdateStatus(string id)
 		{
 			await _service.UpdateStatus(id);
@@ -153,6 +160,7 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		}
 
 		[HttpPost("delete")]
+		[Permission("Delete_Admin")]
 		public async Task<IActionResult> Delete(string id)
 		{
 			ApplicationUser user = await UserManager.FindByIdAsync(id);
@@ -181,6 +189,7 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		}
 
 		[HttpPost("reset-password")]
+		[Permission("ResetPassword_Admin")]
 		public async Task<IActionResult> ResetPassword(string id)
 		{
 			ApplicationUser user = await UserManager.Users

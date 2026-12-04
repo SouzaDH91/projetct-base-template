@@ -58,6 +58,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Context
 				Id = roleSuperAdminId,
 				Name = Role.SuperAdmin.ToString(),
 				NormalizedName = Role.SuperAdmin.ToString().ToUpper(),
+				IsProtected = true,
 				DBStatus = DBStatus.Active,
 				Created = createdAt
 			});
@@ -66,6 +67,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Context
 				Id = "97b37423-7c08-4720-b056-46938305637c",
 				Name = Role.Admin.ToString(),
 				NormalizedName = Role.Admin.ToString().ToUpper(),
+				IsProtected = true,
 				DBStatus = DBStatus.Active,
 				Created = createdAt
 			});

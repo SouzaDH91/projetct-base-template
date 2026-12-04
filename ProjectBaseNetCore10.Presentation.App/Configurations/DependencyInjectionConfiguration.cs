@@ -39,6 +39,8 @@ namespace ProjectBaseNetCore10.Presentation.App.Configurations
 			services.AddScoped<ITranslationRepository, TranslationRepository>();
 			services.AddScoped<ITranslationService, TranslationService>();
 
+			services.AddScoped<IPermissionService, PermissionService>();
+
 			return services;
 		}
 	}

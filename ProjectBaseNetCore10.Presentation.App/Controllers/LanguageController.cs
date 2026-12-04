@@ -8,6 +8,7 @@ using ProjectBaseNetCore10.Domain.Interfaces.Repositories;
 using ProjectBaseNetCore10.Domain.Interfaces.Services;
 using ProjectBaseNetCore10.Domain.Interfaces.Services.Base;
 using ProjectBaseNetCore10.Domain.Models;
+using ProjectBaseNetCore10.Presentation.App.Extensions;
 using ProjectBaseNetCore10.Presentation.App.ViewModels;
 using System.Text;
 using X.PagedList.Extensions;
@@ -28,6 +29,7 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		}
 
 		[HttpGet]
+		[Permission("List_Language")]
 		public async Task<IActionResult> Index(int? page, int itemsByPage = 10, string search = null)
 		{
 			int pageNumber = page ?? 1;
@@ -38,12 +40,14 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		}
 
 		[HttpGet("create")]
+		[Permission("Create_Language")]
 		public IActionResult Create()
 		{
 			return View();
 		}
 
 		[HttpPost("create")]
+		[Permission("Create_Language")]
 		public async Task<IActionResult> Create(LanguageViewModel viewModel)
 		{
 			try
@@ -65,6 +69,7 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		}
 
 		[HttpGet("edit/{id:guid}")]
+		[Permission("Update_Language")]
 		public async Task<IActionResult> Edit(string id)
 		{
 			var entity = await _repository.GetById(id);
@@ -80,6 +85,7 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		}
 
 		[HttpPost("edit/{id:guid}")]
+		[Permission("Update_Language")]
 		public async Task<IActionResult> Edit(string id, LanguageViewModel viewModel)
 		{
 			try
@@ -103,6 +109,7 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		}
 
 		[HttpPost("delete")]
+		[Permission("Delete_Language")]
 		public async Task<IActionResult> Delete(string id)
 		{
 			await _service.DeleteAsync(id);
@@ -112,6 +119,7 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		}
 
 		[HttpPost("update-status")]
+		[Permission("UpdateStatus_Language")]
 		public async Task<IActionResult> UpdateStatus(string id)
 		{
 			await _service.UpdateStatus(id);

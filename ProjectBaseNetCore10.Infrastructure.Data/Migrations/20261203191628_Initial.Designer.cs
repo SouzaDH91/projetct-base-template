@@ -12,7 +12,7 @@ using ProjectBaseNetCore10.Infrastructure.Data.Context;
 namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261203013634_Initial")]
+    [Migration("20261203191628_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -159,6 +159,9 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         .HasColumnType("integer")
                         .HasDefaultValue(0);
 
+                    b.Property<bool>("IsProtected")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTime?>("LastUpdated")
                         .HasColumnType("timestamp without time zone");
 
@@ -182,18 +185,20 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         new
                         {
                             Id = "E24DC9E5-8861-4D3B-954F-29197DD555C3",
-                            ConcurrencyStamp = "07630832-77c6-48b2-a750-eea915bed060",
+                            ConcurrencyStamp = "642feecf-0f8c-4723-9323-ed89d80d45ad",
                             Created = new DateTime(2026, 5, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
+                            IsProtected = false,
                             Name = "SuperAdmin",
                             NormalizedName = "SUPERADMIN"
                         },
                         new
                         {
                             Id = "97b37423-7c08-4720-b056-46938305637c",
-                            ConcurrencyStamp = "c2c9a3b7-9557-47c6-94a7-d52cb1cb8aa4",
+                            ConcurrencyStamp = "cec331be-d773-41c3-9315-a8807a798363",
                             Created = new DateTime(2026, 5, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
+                            IsProtected = false,
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         });
@@ -312,7 +317,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         {
                             Id = "e57aa437-0ccc-4e41-8726-8993b4f82de6",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "71fda6ee-812a-4f27-ae72-1770a01d849e",
+                            ConcurrencyStamp = "3b7fdb1b-ac8b-41ee-833d-2a742e5b0dda",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             Document = "00000000000",
@@ -327,7 +332,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                             PhoneNumberConfirmed = true,
                             RefreshTokenExpiryTime = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             RoleId = "E24DC9E5-8861-4D3B-954F-29197DD555C3",
-                            SecurityStamp = "b4750a98-a5a6-417d-a66b-89e9591afdef",
+                            SecurityStamp = "2b8b1bb7-891e-4499-8c48-b7c1107a6988",
                             TwoFactorEnabled = false,
                             UserName = "superadmin@demo.com"
                         });
@@ -495,7 +500,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "cc2c3e83-f365-4fa7-b383-1b9c02ecb5a1",
+                            Id = "23e9634e-bfd8-4fc3-a216-827a7d028c6d",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings",
@@ -505,7 +510,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         },
                         new
                         {
-                            Id = "50c121db-4d76-4296-83cf-eaa94f159beb",
+                            Id = "439a1f31-50b7-4800-8c0a-0b1aeb0fce0a",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings",
@@ -515,7 +520,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         },
                         new
                         {
-                            Id = "e0339766-2e67-4314-a932-dc122367aebf",
+                            Id = "a3eefb59-ceaf-4a9d-9d39-5175e4e50930",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_system",
@@ -525,7 +530,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         },
                         new
                         {
-                            Id = "8548eadb-1934-468d-962c-867747015125",
+                            Id = "c8b2dc1d-0257-47ca-9cca-aa27a85c8d77",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_system",
@@ -535,7 +540,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         },
                         new
                         {
-                            Id = "335b701e-5ba3-414c-ba14-1efcaf706cdf",
+                            Id = "5aac39af-3291-40d9-8860-8456519750c0",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_administrators",
@@ -545,7 +550,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         },
                         new
                         {
-                            Id = "be2ed493-d870-4c0a-ab94-1c4330a86c1e",
+                            Id = "5a077750-37e7-4457-b6ae-720c242b6aa9",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_administrators",
@@ -555,7 +560,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         },
                         new
                         {
-                            Id = "0987c503-3a3b-4c4b-9af0-1f10b3326b4f",
+                            Id = "18d0b553-0467-43cf-804c-b32015fc1213",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_roles",
@@ -565,7 +570,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         },
                         new
                         {
-                            Id = "5e3010c9-3082-4fa6-904c-b490127efe92",
+                            Id = "89db9743-be96-40e3-94fa-d523f19adc1f",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_roles",
@@ -575,7 +580,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         },
                         new
                         {
-                            Id = "968b9401-6ed5-4e19-8306-010ffa91fd8d",
+                            Id = "a6c87752-8aa4-4f08-8a73-6a6849d74d59",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_languages",
@@ -585,7 +590,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                         },
                         new
                         {
-                            Id = "a667b756-293a-4600-8d49-6c31173d25bd",
+                            Id = "e0db77d4-d696-43cd-83cd-be723a641b29",
                             Created = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DBStatus = 0,
                             KeyName = "menu_settings_submenu_languages",

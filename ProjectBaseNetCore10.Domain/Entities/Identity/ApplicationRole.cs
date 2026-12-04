@@ -6,6 +6,7 @@ namespace ProjectBaseNetCore10.Domain.Entities.Identity
 {
 	public class ApplicationRole : IdentityRole, IEntity
 	{
+		public bool IsProtected { get; set; }
 		public DBStatus DBStatus { get; set; }
 		public DateTime Created { get; set; }
 		public DateTime? LastUpdated { get; set; }
@@ -16,6 +17,7 @@ namespace ProjectBaseNetCore10.Domain.Entities.Identity
 		public ApplicationRole()
 		{
 			Id = Guid.NewGuid().ToString();
+			IsProtected = false;
 			DBStatus = DBStatus.Active;
 		}
 	}
