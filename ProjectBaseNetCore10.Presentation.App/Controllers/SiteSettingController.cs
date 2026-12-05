@@ -27,7 +27,17 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		[Permission("Update_System")]
 		public async Task<IActionResult> Index()
 		{
-			var viewModel = Mapper.Map<SiteSettingViewModel>(await _repository.First());
+			var viewModel = new SiteSettingViewModel();
+
+			var system = await _repository.First();
+			viewModel.System = new SystemViewModel 
+			{
+				Name = system.Name,
+				Email = system.Email,
+				Phone = system.Phone != null ? system.Phone.AddPhoneMask() : null,
+				Document = system.Document != null ? system.Document.AddDocumentMask() : null,
+				Address = system.Address
+			};
 
 			return View(viewModel);
 		}
