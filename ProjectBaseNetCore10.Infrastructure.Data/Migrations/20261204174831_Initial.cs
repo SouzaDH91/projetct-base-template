@@ -19,13 +19,13 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "varchar(36)", nullable: false),
-					Name = table.Column<string>(type: "varchar(2560)", maxLength: 256, nullable: true),
-					NormalizedName = table.Column<string>(type: "varchar(2560)", maxLength: 256, nullable: true),
-					ConcurrencyStamp = table.Column<string>(type: "varchar(2560)", nullable: true),
-					IsProtected = table.Column<bool>(type: "boolean", nullable: false),
+                    IsProtected = table.Column<bool>(type: "boolean", nullable: false),
                     DBStatus = table.Column<int>(type: "integer", nullable: false, defaultValue: 0),
                     Created = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
-                    LastUpdated = table.Column<DateTime>(type: "timestamp without time zone", nullable: true)
+                    LastUpdated = table.Column<DateTime>(type: "timestamp without time zone", nullable: true),
+                    Name = table.Column<string>(type: "varchar(2560)", maxLength: 256, nullable: true),
+                    NormalizedName = table.Column<string>(type: "varchar(2560)", maxLength: 256, nullable: true),
+                    ConcurrencyStamp = table.Column<string>(type: "varchar(2560)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -64,6 +64,25 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Shortcuts", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "SiteSettings",
+                columns: table => new
+                {
+                    Id = table.Column<string>(type: "varchar(36)", nullable: false),
+                    Name = table.Column<string>(type: "varchar(256)", nullable: false),
+                    Email = table.Column<string>(type: "varchar(256)", nullable: true),
+                    Phone = table.Column<string>(type: "varchar(256)", nullable: true),
+                    Document = table.Column<string>(type: "varchar(256)", nullable: true),
+                    Address = table.Column<string>(type: "text", nullable: true),
+                    DBStatus = table.Column<int>(type: "integer", nullable: false, defaultValue: 0),
+                    Created = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
+                    LastUpdated = table.Column<DateTime>(type: "timestamp without time zone", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_SiteSettings", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -267,8 +286,8 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                 columns: new[] { "Id", "ConcurrencyStamp", "Created", "IsProtected", "LastUpdated", "Name", "NormalizedName" },
                 values: new object[,]
                 {
-                    { "97b37423-7c08-4720-b056-46938305637c", "cec331be-d773-41c3-9315-a8807a798363", new DateTime(2026, 5, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), false, null, "Admin", "ADMIN" },
-                    { "E24DC9E5-8861-4D3B-954F-29197DD555C3", "642feecf-0f8c-4723-9323-ed89d80d45ad", new DateTime(2026, 5, 28, 0, 0, 0, 0, DateTimeKind.Unspecified), false, null, "SuperAdmin", "SUPERADMIN" }
+                    { "97b37423-7c08-4720-b056-46938305637c", "f95c494d-6feb-4214-b00b-aab63e3625be", new DateTime(2026, 12, 4, 0, 0, 0, 0, DateTimeKind.Unspecified), true, null, "Admin", "ADMIN" },
+                    { "E24DC9E5-8861-4D3B-954F-29197DD555C3", "6e464957-7a7b-4f1b-81fa-398a44b0b7c2", new DateTime(2026, 12, 4, 0, 0, 0, 0, DateTimeKind.Unspecified), true, null, "SuperAdmin", "SUPERADMIN" }
                 });
 
             migrationBuilder.InsertData(
@@ -281,25 +300,61 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
                 });
 
             migrationBuilder.InsertData(
+                table: "SiteSettings",
+                columns: new[] { "Id", "Address", "Created", "Document", "Email", "LastUpdated", "Name", "Phone" },
+                values: new object[] { "3a742ad7-3af2-4ac1-890a-cd9f727fc0bb", null, new DateTime(2026, 12, 4, 0, 0, 0, 0, DateTimeKind.Unspecified), null, null, null, "Project Base", null });
+
+            migrationBuilder.InsertData(
+                table: "AspNetRoleClaims",
+                columns: new[] { "Id", "ClaimType", "ClaimValue", "RoleId" },
+                values: new object[,]
+                {
+                    { 1, "Permission", "Menu_Settings", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 2, "Permission", "SubMenu_System", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 3, "Permission", "SubMenu_Administrators", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 4, "Permission", "SubMenu_Roles", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 5, "Permission", "SubMenu_Languages", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 6, "Permission", "List_Admin", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 7, "Permission", "Show_Admin", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 8, "Permission", "Create_Admin", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 9, "Permission", "Update_Admin", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 10, "Permission", "Delete_Admin", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 11, "Permission", "UpdateStatus_Admin", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 12, "Permission", "ResetPassword_Admin", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 13, "Permission", "List_Role", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 14, "Permission", "Show_Role", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 15, "Permission", "Create_Role", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 16, "Permission", "Update_Role", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 17, "Permission", "Delete_Role", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 18, "Permission", "List_Language", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 19, "Permission", "Show_Language", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 20, "Permission", "Create_Language", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 21, "Permission", "Update_Language", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 22, "Permission", "Delete_Language", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 23, "Permission", "UpdateStatus_Language", "E24DC9E5-8861-4D3B-954F-29197DD555C3" },
+                    { 24, "Permission", "Update_Translation", "E24DC9E5-8861-4D3B-954F-29197DD555C3" }
+                });
+
+            migrationBuilder.InsertData(
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "Avatar", "CodeChangePassword", "ConcurrencyStamp", "Created", "DateExpireCode", "Document", "Email", "EmailConfirmed", "IsProtected", "LastLogin", "LastUpdated", "LockoutEnabled", "LockoutEnd", "Name", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "RefreshToken", "RefreshTokenExpiryTime", "RoleId", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { "e57aa437-0ccc-4e41-8726-8993b4f82de6", 0, null, null, "3b7fdb1b-ac8b-41ee-833d-2a742e5b0dda", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "00000000000", "superadmin@demo.com", true, true, null, null, false, null, "Super Admin", "SUPERADMIN@DEMO.COM", "SUPERADMIN@DEMO.COM", "AQAAAAEAACcQAAAAELR/um+szgRJwOumNfaFaDSFtFLrq2EAip1laEHehvVuOspLwu7yTXvIAuHEvi0JhA==", null, true, null, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "E24DC9E5-8861-4D3B-954F-29197DD555C3", "2b8b1bb7-891e-4499-8c48-b7c1107a6988", false, "superadmin@demo.com" });
+                values: new object[] { "e57aa437-0ccc-4e41-8726-8993b4f82de6", 0, null, null, "d2cbb4d9-641a-4a00-87a1-4411daff8468", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "00000000000", "superadmin@demo.com", true, true, null, null, false, null, "Super Admin", "SUPERADMIN@DEMO.COM", "SUPERADMIN@DEMO.COM", "AQAAAAEAACcQAAAAELR/um+szgRJwOumNfaFaDSFtFLrq2EAip1laEHehvVuOspLwu7yTXvIAuHEvi0JhA==", null, true, null, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "E24DC9E5-8861-4D3B-954F-29197DD555C3", "a0302615-a1cf-4cf7-88a3-d7972edfc396", false, "superadmin@demo.com" });
 
             migrationBuilder.InsertData(
                 table: "Translations",
                 columns: new[] { "Id", "Created", "KeyName", "LanguageId", "LastUpdated", "Sector", "Value" },
                 values: new object[,]
                 {
-                    { "18d0b553-0467-43cf-804c-b32015fc1213", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_roles", "51cd7a22-9fa3-4587-98b3-744a2b01e34f", null, "SubMenu", "Roles" },
-                    { "23e9634e-bfd8-4fc3-a216-827a7d028c6d", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings", "51cd7a22-9fa3-4587-98b3-744a2b01e34f", null, "Menu", "Settings" },
-                    { "439a1f31-50b7-4800-8c0a-0b1aeb0fce0a", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings", "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba", null, "Menu", "Configurações" },
-                    { "5a077750-37e7-4457-b6ae-720c242b6aa9", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_administrators", "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba", null, "SubMenu", "Administradores" },
-                    { "5aac39af-3291-40d9-8860-8456519750c0", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_administrators", "51cd7a22-9fa3-4587-98b3-744a2b01e34f", null, "SubMenu", "Administrators" },
-                    { "89db9743-be96-40e3-94fa-d523f19adc1f", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_roles", "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba", null, "SubMenu", "Papeis" },
-                    { "a3eefb59-ceaf-4a9d-9d39-5175e4e50930", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_system", "51cd7a22-9fa3-4587-98b3-744a2b01e34f", null, "SubMenu", "System" },
-                    { "a6c87752-8aa4-4f08-8a73-6a6849d74d59", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_languages", "51cd7a22-9fa3-4587-98b3-744a2b01e34f", null, "SubMenu", "Languages" },
-                    { "c8b2dc1d-0257-47ca-9cca-aa27a85c8d77", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_system", "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba", null, "SubMenu", "Sistema" },
-                    { "e0db77d4-d696-43cd-83cd-be723a641b29", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_languages", "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba", null, "SubMenu", "Idiomas" }
+                    { "0320b2b4-cd6a-43ec-b668-2e7bc3bc3f96", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_system", "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba", null, "SubMenu", "Sistema" },
+                    { "17da64f6-b7f5-4e5c-a1e5-88066fdc1d46", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_system", "51cd7a22-9fa3-4587-98b3-744a2b01e34f", null, "SubMenu", "System" },
+                    { "66d8e636-7bbe-451a-aa2e-0250a2d635b6", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_roles", "51cd7a22-9fa3-4587-98b3-744a2b01e34f", null, "SubMenu", "Roles" },
+                    { "6f19fceb-5790-4b60-a1d3-010d84b05fb9", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_administrators", "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba", null, "SubMenu", "Administradores" },
+                    { "972961cd-5c09-41a6-998e-fe21f1346448", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_languages", "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba", null, "SubMenu", "Idiomas" },
+                    { "a69eca13-83f6-4c27-bc90-c425610f9127", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_languages", "51cd7a22-9fa3-4587-98b3-744a2b01e34f", null, "SubMenu", "Languages" },
+                    { "f5270b54-6158-41de-a489-43a02c96c32c", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_roles", "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba", null, "SubMenu", "Papeis" },
+                    { "f85d0715-9adc-488d-a7b0-e02729d51e67", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings", "51cd7a22-9fa3-4587-98b3-744a2b01e34f", null, "Menu", "Settings" },
+                    { "fed13e2d-0e46-4795-9afa-c66100859ac7", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings_submenu_administrators", "51cd7a22-9fa3-4587-98b3-744a2b01e34f", null, "SubMenu", "Administrators" },
+                    { "ffb64a75-a046-4827-b185-5e9f714b363b", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "menu_settings", "4ac40f26-03a6-4f8e-9cd0-bc7e7673d9ba", null, "Menu", "Configurações" }
                 });
 
             migrationBuilder.InsertData(
@@ -383,6 +438,9 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Migrations
 
             migrationBuilder.DropTable(
                 name: "Shortcuts");
+
+            migrationBuilder.DropTable(
+                name: "SiteSettings");
 
             migrationBuilder.DropTable(
                 name: "Translations");

@@ -11,6 +11,7 @@ using ProjectBaseNetCore10.Service.Service.Base;
 using System.Globalization;
 using Microsoft.AspNetCore.Identity;
 using ProjectBaseNetCore10.Infrastructure.SignalR;
+using ProjectBaseNetCore10.Domain.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -56,33 +57,7 @@ builder.Configuration.Get<AppSettings>();
 
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
-builder.Services.Configure<RequestLocalizationOptions>(options =>
-{
-	// Criamos um escopo temporário para acessar o banco de dados durante a configuração
-	using (var serviceScope = builder.Services.BuildServiceProvider().CreateScope())
-	{
-		var languageService = serviceScope.ServiceProvider.GetRequiredService<ILanguageService>();
-
-		// Use .GetAwaiter().GetResult() para chamadas síncronas no Program.cs
-		var languages = languageService.GetLanguages().GetAwaiter().GetResult();
-		var cultures = languages.Select(x => new CultureInfo(x.Culture)).ToList();
-
-		if (cultures.Any())
-		{
-			options.DefaultRequestCulture = new RequestCulture(cultures.FirstOrDefault(c => c.Name == "en-US")?.Name ?? cultures[0].Name);
-			options.SupportedCultures = cultures;
-			options.SupportedUICultures = cultures;
-		}
-	}
-});
-
-var app = builder.Build();
-
-app.MapHub<NotificationHub>("/hub/notifications");
-
-Console.WriteLine($"{DateTime.Now} | Environment: " + builder.Environment);
-
-/*using (var scope = app.Services.CreateScope())
+using (var scope = builder.Services.BuildServiceProvider().CreateScope())
 {
 	var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
@@ -94,17 +69,32 @@ Console.WriteLine($"{DateTime.Now} | Environment: " + builder.Environment);
 			Console.WriteLine("✅ Conexão com o banco estabelecida!");
 
 			var languageService = scope.ServiceProvider.GetRequiredService<ILanguageService>();
-			var languages = languageService.GetLanguages();
-			var cultures = languages.Result.Select(x => new CultureInfo(x.Culture)).ToArray();
+			var languages = languageService.GetLanguages().GetAwaiter().GetResult();
+			var cultures = languages.Select(x => new CultureInfo(x.Culture)).ToList();
 
-			builder.Services.Configure<RequestLocalizationOptions>(options =>
+			if (cultures.Any())
 			{
-				var englishCulture = cultures.FirstOrDefault(x => x.Name == "en-US");
-				options.DefaultRequestCulture = new RequestCulture(englishCulture?.Name ?? "en-US");
+				builder.Services.Configure<RequestLocalizationOptions>(options =>
+				{
+					options.DefaultRequestCulture = new RequestCulture(cultures.FirstOrDefault(c => c.Name == "en-US")?.Name ?? cultures[0].Name);
+					options.SupportedCultures = cultures;
+					options.SupportedUICultures = cultures;
+				});
+			}
 
-				options.SupportedCultures = cultures;
-				options.SupportedUICultures = cultures;
-			});
+			var siteSetting = dbContext.SiteSettings.FirstOrDefault();
+			if (siteSetting != null)
+			{
+				builder.Services.Configure<SiteSetting>(options =>
+				{
+					options.Id = siteSetting.Id;
+					options.Name = siteSetting.Name;
+					options.Email = siteSetting.Email;
+					options.Phone = siteSetting.Phone;
+					options.Document = siteSetting.Document;
+					options.Address = siteSetting.Address;
+				});
+			}
 
 			Console.WriteLine("✅ Banco verificado/criado com sucesso!");
 		}
@@ -117,7 +107,13 @@ Console.WriteLine($"{DateTime.Now} | Environment: " + builder.Environment);
 	{
 		Console.WriteLine($"❌ Erro ao verificar o banco: {ex.Message}");
 	}
-}*/
+}
+
+var app = builder.Build();
+
+app.MapHub<NotificationHub>("/hub/notifications");
+
+Console.WriteLine($"{DateTime.Now} | Environment: " + builder.Environment);
 
 if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
 {

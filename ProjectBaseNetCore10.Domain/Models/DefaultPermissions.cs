@@ -15,6 +15,10 @@ namespace ProjectBaseNetCore10.Domain.Models
 			new PermissionDTO { Name= "Roles", Permission = "SubMenu_Roles", Menu = "SubMenu", Active = true },
 			new PermissionDTO { Name= "Languages", Permission = "SubMenu_Languages", Menu = "SubMenu", Active = true },
 
+			// System
+			new PermissionDTO { Name = "Update", Permission = "Update_System", Menu = "System", Active = true },
+			new PermissionDTO { Name = "Update Logos", Permission = "UpdateLogos_System", Menu = "System", Active = true },
+
 			// Administrators
 			new PermissionDTO { Name = "List", Permission = "List_Admin", Menu = "Administrator", Active = true },
 			new PermissionDTO { Name= "Show", Permission = "Show_Admin", Menu = "Administrator", Active = true },

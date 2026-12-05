@@ -1,5 +1,9 @@
-﻿@{
-    ViewData["Name"] = "Project Base";
+﻿@using Microsoft.Extensions.Options
+@using ProjectBaseNetCore10.Domain.Entities
+@inject IOptions<SiteSetting> SiteSettingOptions
+
+@{
+    ViewData["Name"] = SiteSettingOptions.Value.Name ?? "Project Base";
 }
 
 <!DOCTYPE html>
@@ -923,7 +927,7 @@
             <div class="container">
                 <span class="text-muted">
                     Copyright © <span id="year"></span> <a asp-controller="Home" asp-action="Index" class="text-dark fw-semibold">@ViewData["Name"]</a>.
-                    Designed with <span class="bi bi-heart-fill text-danger"></span> by <a href="javascript:void(0);"><span class="fw-semibold text-primary text-decoration-underline">Spruko</span>
+                    Designed with <span class="bi bi-heart-fill text-danger"></span> by <a href="javascript:void(0);"><span class="fw-semibold text-primary text-decoration-underline">Core Tech Solutions</span>
                     </a> All rights reserved
                 </span>
             </div>

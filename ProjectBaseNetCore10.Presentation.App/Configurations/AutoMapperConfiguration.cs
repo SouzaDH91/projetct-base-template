@@ -16,6 +16,8 @@ namespace ProjectBaseNetCore10.Presentation.App.Configurations
 			CreateMap<Translation, TranslationViewModel>().ReverseMap();
 			
 			CreateMap<ApplicationRole, RoleViewModel>().ReverseMap();
+			
+			CreateMap<SiteSetting, SiteSettingViewModel>().ReverseMap();
 
 		}
 	}

@@ -41,6 +41,9 @@ namespace ProjectBaseNetCore10.Presentation.App.Configurations
 
 			services.AddScoped<IPermissionService, PermissionService>();
 
+			services.AddScoped<ISiteSettingRepository, SiteSettingRepository>();
+			services.AddScoped<ISiteSettingService, SiteSettingService>();
+
 			return services;
 		}
 	}

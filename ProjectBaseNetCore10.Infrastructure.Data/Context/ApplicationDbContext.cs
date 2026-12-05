@@ -1,14 +1,15 @@
-﻿using ProjectBaseNetCore10.Domain.Entities.Identity;
-using ProjectBaseNetCore10.Domain.Interfaces.Entities;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
-using System.Data;
-using static ProjectBaseNetCore10.Domain.Models.Enumerators;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.AspNetCore.Identity;
-using ProjectBaseNetCore10.Domain.Entities.Base;
 using ProjectBaseNetCore10.Domain.Entities;
+using ProjectBaseNetCore10.Domain.Entities.Base;
+using ProjectBaseNetCore10.Domain.Entities.Identity;
+using ProjectBaseNetCore10.Domain.Interfaces.Entities;
 using ProjectBaseNetCore10.Domain.Models;
+using System.Data;
+using System.Security.Claims;
+using static ProjectBaseNetCore10.Domain.Models.Enumerators;
 
 namespace ProjectBaseNetCore10.Infrastructure.Data.Context
 {
@@ -22,6 +23,7 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Context
 		public DbSet<Translation> Translations { get; set; }
 		public DbSet<Notification> Notifications { get; set; }
 		public DbSet<Shortcut> Shortcuts { get; set; }
+		public DbSet<SiteSetting> SiteSettings { get; set; }
 
 		protected override void OnModelCreating(ModelBuilder modelBuilder)
 		{
@@ -50,8 +52,18 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Context
 
 			modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
 
+			#region SiteSetting
+			var createdAt = new DateTime(2026, 12, 04);
+			modelBuilder.Entity<SiteSetting>().HasData(new SiteSetting
+			{
+				Id = "3a742ad7-3af2-4ac1-890a-cd9f727fc0bb",
+				Name = "Project Base",
+				DBStatus = DBStatus.Active,
+				Created = createdAt
+			});
+			#endregion
+
 			#region Identity Roles
-			var createdAt = new DateTime(2026, 05, 28);
 			string roleSuperAdminId = "E24DC9E5-8861-4D3B-954F-29197DD555C3";
 			modelBuilder.Entity<ApplicationRole>().HasData(new ApplicationRole
 			{
@@ -71,6 +83,23 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Context
 				DBStatus = DBStatus.Active,
 				Created = createdAt
 			});
+
+			var permissions = DefaultPermissions.Permissions.Where(x => x.Active).ToList();
+			var claims = new List<IdentityRoleClaim<string>>();
+			int claimId = 1;
+
+			foreach (var item in permissions)
+			{
+				claims.Add(new IdentityRoleClaim<string>
+				{
+					Id = claimId++,
+					RoleId = roleSuperAdminId,
+					ClaimType = "Permission", 
+					ClaimValue = item.Permission
+				});
+			}
+
+			modelBuilder.Entity<IdentityRoleClaim<string>>().HasData(claims);
 			#endregion Identity Roles
 
 			#region superadmin
