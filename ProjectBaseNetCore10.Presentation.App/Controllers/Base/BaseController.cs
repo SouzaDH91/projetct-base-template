@@ -6,9 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ProjectBaseNetCore10.Domain.Entities.Identity;
 using ProjectBaseNetCore10.Domain.Interfaces.Repositories;
-using ProjectBaseNetCore10.Domain.Interfaces.Services;
 using ProjectBaseNetCore10.Domain.Interfaces.Services.Base;
-using ProjectBaseNetCore10.Service;
 
 namespace ProjectBaseNetCore10.Presentation.App.Controllers
 {

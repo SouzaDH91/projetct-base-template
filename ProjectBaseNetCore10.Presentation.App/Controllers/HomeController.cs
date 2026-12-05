@@ -1,20 +1,21 @@
 using AutoMapper;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using ProjectBaseNetCore10.Domain.Entities.Identity;
 using ProjectBaseNetCore10.Domain.Interfaces.Repositories;
+using ProjectBaseNetCore10.Domain.Interfaces.Services;
 using ProjectBaseNetCore10.Domain.Interfaces.Services.Base;
 using ProjectBaseNetCore10.Presentation.App.ViewModels;
-using System.Diagnostics;
 
 namespace ProjectBaseNetCore10.Presentation.App.Controllers
 {
 	public class HomeController : BaseController
 	{
-		public HomeController(IMapper mapper, UserManager<ApplicationUser> userManager, IErrorService errorService, ILanguageRepository languageRepository, ITranslationRepository translationRepository) : base(mapper, userManager, errorService, languageRepository, translationRepository)
+		private readonly ILanguageService _languageService;
+
+		public HomeController(IMapper mapper, UserManager<ApplicationUser> userManager, IErrorService errorService, ILanguageRepository languageRepository, ITranslationRepository translationRepository, ILanguageService languageService) : base(mapper, userManager, errorService, languageRepository, translationRepository)
 		{
+			_languageService = languageService;
 		}
 
 		[HttpGet]
@@ -24,16 +25,9 @@ namespace ProjectBaseNetCore10.Presentation.App.Controllers
 		}
 
 		[HttpGet("change-language")]
-		public IActionResult ChangeLanguage(string culture, string returnUrl)
+		public async Task<IActionResult> ChangeLanguage(string culture, string returnUrl)
 		{
-			Response.Cookies.Append(
-				CookieRequestCultureProvider.DefaultCookieName,
-				CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
-				new CookieOptions
-				{
-					Expires = DateTimeOffset.UtcNow.AddDays(7)
-				}
-			);
+			await _languageService.ChangeLanguage(culture);
 
 			return LocalRedirect(returnUrl);
 		}

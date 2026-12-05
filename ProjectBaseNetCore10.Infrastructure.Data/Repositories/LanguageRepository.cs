@@ -28,7 +28,14 @@ namespace ProjectBaseNetCore10.Infrastructure.Data.Repositories
                    .FirstOrDefaultAsync(x => (x.DBStatus != DBStatus.Excluded) && (x.Culture.Trim().ToLower() == culture.Trim().ToLower()));
         }
 
-        public async Task<IEnumerable<Language>> Get(bool onlyActives = false, bool showExcluded = false, string search = null, int? skip = null, int? take = null, string orderkey = null, string order = null)
+		public async Task<Language> GetNotByCultureSelected(string culture)
+		{
+			return await DbSet
+				   .AsNoTracking()
+				   .LastOrDefaultAsync(x => (x.DBStatus != DBStatus.Excluded) && (x.Culture.Trim().ToLower() != culture.Trim().ToLower()));
+		}
+
+		public async Task<IEnumerable<Language>> Get(bool onlyActives = false, bool showExcluded = false, string search = null, int? skip = null, int? take = null, string orderkey = null, string order = null)
         {
             HandlePagination(ref skip, ref take, ref orderkey, ref order);
 

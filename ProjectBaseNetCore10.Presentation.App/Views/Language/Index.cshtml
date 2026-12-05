@@ -74,17 +74,20 @@
                                         </td>
                                         <td>
                                             <div class="form-check form-check-md form-switch" asp-permission="UpdateStatus_Language">
-                                                <input class="form-check-input update-status" type="checkbox" data-id="@item.Id" role="switch" @(item.DBStatus == 0 ? "checked" : "") value="0" />
+                                                <input class="form-check-input update-status" type="checkbox" data-id="@item.Id" role="switch" @(item.DBStatus == 0 ? "checked" : "") @(Model.Count == 1 ? "disabled" : "") value="0" />
                                             </div>
                                         </td>
                                         <td>
                                             <div class="hstack gap-2 fs-15 justify-content-end">
                                                 <a asp-controller="Translation" asp-route-langId="@item.Id" class="btn btn-icon btn-sm btn-dark" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Translate" asp-permission="Update_Translation"><i class="ri-translate-2"></i></a>
                                                 <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-icon btn-sm btn-light" asp-permission="Update_Language"><i class="ri-edit-line"></i></a>
-                                                <form asp-action="Delete">
-                                                    <input type="hidden" name="id" asp-for="@item.Id" />
-                                                    <button type="submit" class="btn btn-icon btn-sm btn-danger" onclick="return swalConfirm(this, 'Are you sure you want to delete it?', 'warning');" asp-permission="Delete_Language"><i class="ri-delete-bin-6-line"></i></button>
-                                                </form>
+                                                @if (Model.Count > 1)
+                                                {
+                                                    <form asp-action="Delete">
+                                                        <input type="hidden" name="id" asp-for="@item.Id" />
+                                                        <button type="submit" class="btn btn-icon btn-sm btn-danger" onclick="return swalConfirm(this, 'Are you sure you want to delete it?', 'warning');" asp-permission="Delete_Language"><i class="ri-delete-bin-6-line"></i></button>
+                                                    </form>
+                                                }
                                             </div>
                                         </td>
                                     </tr>

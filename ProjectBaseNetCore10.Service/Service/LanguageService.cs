@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc;
 using ProjectBaseNetCore10.Domain.Entities;
-using ProjectBaseNetCore10.Domain.Entities.Identity;
 using ProjectBaseNetCore10.Domain.Extensions;
 using ProjectBaseNetCore10.Domain.Interfaces;
 using ProjectBaseNetCore10.Domain.Interfaces.Repositories;
@@ -10,6 +10,7 @@ using ProjectBaseNetCore10.Domain.Interfaces.Services.Base;
 using ProjectBaseNetCore10.Domain.Models;
 using ProjectBaseNetCore10.Service.Service.Base;
 using ProjectBaseNetCore10.Service.Validations;
+using System.Text.RegularExpressions;
 using System.Transactions;
 using static ProjectBaseNetCore10.Domain.Extensions.UploadExtension;
 using static ProjectBaseNetCore10.Domain.Models.Enumerators;
@@ -22,12 +23,14 @@ namespace ProjectBaseNetCore10.Service
 		private readonly string _defaultPath = "/assets/images/flags/{0}";
 		private readonly ITranslationService _translationService;
 		private readonly ITranslationRepository _translationRepository;
+		private readonly IHttpContextAccessor _httpContextAccessor;
 
-		public LanguageService(IErrorService errorService, INotificationBroadcaster broadcaster, ILanguageRepository repository, ITranslationService translationService, ITranslationRepository translationRepository) : base(errorService, broadcaster)
+		public LanguageService(IErrorService errorService, INotificationBroadcaster broadcaster, ILanguageRepository repository, ITranslationService translationService, ITranslationRepository translationRepository, IHttpContextAccessor httpContextAccessor) : base(errorService, broadcaster)
 		{
 			_repository = repository;
 			_translationService = translationService;
 			_translationRepository = translationRepository;
+			_httpContextAccessor = httpContextAccessor;
 		}
 
 		public virtual async Task InsertAsync(Language entity, IFormFile image = null)
@@ -176,7 +179,15 @@ namespace ProjectBaseNetCore10.Service
 						return;
 					}
 
-					entity.DBStatus = DBStatus.Excluded;
+					var currentCulture = GetSelectedCulture();
+
+					if (!string.IsNullOrEmpty(currentCulture) && string.Equals(entity.Culture, currentCulture, StringComparison.OrdinalIgnoreCase))
+					{
+						var allLanguages = await GetLanguages();
+						var getLastLanguage = allLanguages.Where(x => x.DBStatus != DBStatus.Inactive && x.Culture != entity.Culture)?.LastOrDefault();
+
+						await ChangeLanguage(getLastLanguage.Culture);
+					}
 
 					var translations = await _translationRepository.GetByLanguageId(entity.Id);
 
@@ -211,9 +222,32 @@ namespace ProjectBaseNetCore10.Service
 
 		public async Task<IEnumerable<Language>> GetLanguages() => await _repository.GetAll();
 
+		public async Task ChangeLanguage(string culture)
+		{
+			_httpContextAccessor.HttpContext?.Response.Cookies.Append(
+				CookieRequestCultureProvider.DefaultCookieName,
+				CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
+				new CookieOptions
+				{
+					Expires = DateTimeOffset.UtcNow.AddDays(7)
+				}
+			);
+		}
+
 		public void Dispose()
 		{
 			_repository.Dispose();
+		}
+
+		#region private methods
+		private string? GetSelectedCulture()
+		{
+			var cookieValue = _httpContextAccessor.HttpContext?.Request.Cookies[CookieRequestCultureProvider.DefaultCookieName];
+			if (string.IsNullOrWhiteSpace(cookieValue))
+				return null;
+
+			var parsed = CookieRequestCultureProvider.ParseCookieValue(cookieValue);
+			return parsed?.UICultures.FirstOrDefault().Value; // ou .Cultures.FirstOrDefault().Value
 		}
 
 		[Obsolete]
@@ -227,5 +261,6 @@ namespace ProjectBaseNetCore10.Service
 		{
 			throw new NotImplementedException();
 		}
+		#endregion
 	}
 }

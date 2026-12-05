@@ -11,6 +11,7 @@ namespace ProjectBaseNetCore10.Domain.Interfaces.Services
 		Task UpdateAsync(Language entity, IFormFile formFile = null);
 		Task<IEnumerable<Language>> GetLanguages();
 		Task UpdateStatus(string id);
+		Task ChangeLanguage(string culture);
 
 		#region Obsolete
 
